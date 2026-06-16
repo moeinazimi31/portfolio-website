@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moein Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<header>
+    <h1>Moein Azimi</h1>
+    <p>PHP & Web Developer</p>
+</header>
+<img src="profile.jpg" alt="Profile Photo" class="profile">
+<section>
+    <h2>About Me</h2>
+    <p>
+        I am a Web Developer skilled in HTML, CSS,
+        JavaScript, PHP and MySQL.
+    </p>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>PHP</li>
+        <li>MySQL</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <p>Portfolio Website</p>
+    <p>Login System</p>
+    <p>Company Website</p>
+</section>
+<section>
+    <h2>Contact Me</h2>
+
+    <form action="contact.php" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Your Name"
+               required>
+
+        <br><br>
+
+        <input type="email"
+               name="email"
+               placeholder="Your Email"
+               required>
+
+        <br><br>
+
+        <textarea name="message"
+                  placeholder="Your Message"
+                  required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+</section>
+<button onclick="showMessage()">Contact Me</button>
+<?php
+
+$conn = new mysqli("localhost", "root", "", "portfolio_db");
+
+if ($conn->connect_error) {
+    die("Connection Failed");
+}
+
+$name = $_POST['name'];
+$email = $_POST['email'];
+$message = $_POST['message'];
+
+$sql = "INSERT INTO contacts (name, email, message)
+VALUES ('$name', '$email', '$message')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "Message Sent Successfully";
+} else {
+    echo "Error";
+}
+
+$conn->close();
+
+?>
+<script src="script.js"></script>
+
+</body>
+</html>
